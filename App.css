@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg: var(--bg, #0f1720);
+  --surface: #0b1220;
+  --muted: #9aa4b2;
+  --text: #e6eef6;
+  --primary: #6c8cff;
+  --primary-600: #536fe6;
+  --danger: #ff6b6b;
+  --radius: 10px;
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* Page container */
+#root {
+  max-width: 1100px;
+  margin: 2.25rem auto;
+  padding: 1.5rem;
+}
+
+/* App wrapper */
+.app-container {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(10,15,25,0.65), rgba(8,10,14,0.85));
+  padding: 2rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+/* Headings */
+.page-title {
+  margin: 0 0 0.4rem 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.page-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Section layout */
+.students-section {
+  margin-top: 1rem;
+}
+.section-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.controls {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.form-control {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: var(--text);
+  min-width: 220px;
+}
+.form-control::placeholder { color: rgba(255,255,255,0.45); }
+
+.btn {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary {
+  background: linear-gradient(180deg,var(--primary),var(--primary-600));
+  color: white;
+}
+.btn:focus { outline: 3px solid rgba(100,108,255,0.18); }
+
+/* Grid */
+.students-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Card */
+.student-card {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.9rem;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+  box-shadow: 0 6px 18px rgba(2,6,23,0.45);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.student-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(2,6,23,0.55); }
+
+.student-avatar {
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg,var(--primary),#6ad1ff);
+  font-size: 1.05rem;
+}
+
+.student-body {
+  flex: 1 1 auto;
+  text-align: left;
+}
+.student-name { margin: 0; font-size: 1.05rem; }
+.student-meta { margin: 0.15rem 0 0 0; color: var(--muted); font-size: 0.92rem; }
+
+.chip {
+  display: inline-block;
+  background: rgba(255,255,255,0.03);
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  margin-right: 0.4rem;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.student-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+.icon-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 0.45rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.02); }
+.btn-danger { background: linear-gradient(180deg,var(--danger),#ff4b4b); color:white; border:none; }
+
+/* Accessibility */
+.icon-btn:focus { outline: 3px solid rgba(255,107,107,0.18); }
+
+/* Small utilities */
+.kicker { color: var(--muted); font-size: 0.92rem; }
+
+/* Responsive tweaks */
+@media (max-width: 520px) {
+  .section-header { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+  .controls { justify-content: flex-end; }
+}
+
+/* Keep existing animations */
+.logo { height: 6em; padding: 1.5em; will-change: filter; transition: filter 300ms; }
+.logo:hover { filter: drop-shadow(0 0 2em #646cffaa); }
+.logo.react:hover { filter: drop-shadow(0 0 2em #61dafbaa); }
+
+@keyframes logo-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo { animation: logo-spin infinite 20s linear; }
+}
+
+/* Legacy */
+.card { padding: 2em; }
+.read-the-docs { color: #888; }
